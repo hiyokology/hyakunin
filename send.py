@@ -16,7 +16,7 @@ assert len(poems) == 100
 
 # 日本時間での「1970年1月1日からの日数」
 days = int((time.time() + 9 * 3600) // 86400)
-p = poems[(days * 7) % 100]  # 番号は 余り+1
+p = poems[(days * 7 + (50 if evening else 0)) % 100]
 
 slot = "🌙 夜" if os.environ.get("SLOT") == "evening" else "☀️ 朝"
 content = (
