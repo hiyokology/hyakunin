@@ -1,16 +1,31 @@
+
 name: send-hyakunin
+
 on:
   workflow_dispatch:
     inputs:
       slot:
         description: morning or evening
+        type: choice
+        options:
+          - morning
+          - evening
         default: morning
+        required: true
+
 jobs:
   send:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 send.py
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Send Hyakunin Isshu
+        run: python3 -u send.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLOT: ${{ inputs.slot }}
