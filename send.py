@@ -42,7 +42,7 @@ if os.environ.get("DRY_RUN") == "1":
 
 req = urllib.request.Request(
     os.environ["DISCORD_WEBHOOK_URL"],
-    data=json.dumps({"content": content}).encode("utf-8"),
+    data=json.dumps({"content": content, "flags": 4096}).encode("utf-8"),
     headers={"Content-Type": "application/json", "User-Agent": "hyakunin-bot"},
     method="POST",
 )
