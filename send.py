@@ -10,15 +10,23 @@ import urllib.request
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 
+slot_env = os.environ.get("SLOT", "morning")
+
+if slot_env not in ("morning", "evening"):
+    raise ValueError(f"Invalid SLOT: {slot_env}")
+
+evening = slot_env == "evening"
+
 with open(os.path.join(DIR, "hyakunin.csv"), encoding="utf-8", newline="") as f:
     poems = list(csv.DictReader(f))
 assert len(poems) == 100
 
 # 日本時間での「1970年1月1日からの日数」
 days = int((time.time() + 9 * 3600) // 86400)
+evening = os.environ.get("SLOT") == "evening"
 p = poems[(days * 7 + (50 if evening else 0)) % 100]
+slot = "🌙 夜" if evening else "☀️ 朝"
 
-slot = "🌙 夜" if os.environ.get("SLOT") == "evening" else "☀️ 朝"
 content = (
     f"{slot}の百人一首　第{p['番号']}首\n\n"
     f"決まり字：**{p['決まり字']}**\n"
